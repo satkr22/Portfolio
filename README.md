@@ -1,7 +1,6 @@
 # Satyam Kumar — Portfolio
 
-A responsive, dependency-free portfolio website written in HTML, CSS, and vanilla JavaScript. The content, metrics, links, research experience, and education come from Satyam Kumar's supplied resume. Project illustrations are conceptual architecture/workflow visualizations, not product screenshots.
-
+A responsive, dependency-free portfolio website written in HTML, CSS, and vanilla JavaScript.
 ## Project structure
 
 ```
@@ -36,7 +35,7 @@ python -m http.server 8000 --directory public
 
 Open http://localhost:8000. Serving over localhost also enables the browser clipboard API used by the copy-email button.
 
-## Deploy to Render (recommended for simple static hosting)
+## Deploy to Render 
 
 1. Create a GitHub repository and push the contents of this project folder.
 2. In the [Render Dashboard](https://dashboard.render.com/), choose **New → Static Site**.
@@ -66,9 +65,9 @@ docker compose ps
 curl -I http://localhost:8080
 ```
 
-### Option A — Use Caddy on your existing OCI VM
+### Option A — Use Caddy on existing OCI VM
 
-If you already have Caddy serving another site (such as LexRAG), you can use a separate hostname for the portfolio and add another site block to your existing Caddy configuration. Do not replace your existing LexRAG site block.
+If you already have Caddy serving another site , you can use a separate hostname for the portfolio and add another site block to your existing Caddy configuration.
 
 1. Create a DNS A record for your portfolio hostname pointing to your OCI VM's public IP.
 2. To keep the portfolio container accessible only from the host, start Compose using:
@@ -118,6 +117,3 @@ If you selected a different port or loopback binding, repeat the same `PORTFOLIO
 - Edit `public/script.js` for mobile navigation, scroll highlighting, and copying the email address.
 - Replace `public/assets/Satyam_Kumar_Resume.pdf` when your resume changes.
 
-**Privacy before publishing:** the downloadable PDF is the original supplied resume and contains your phone number as well as your email. The visible website lists email and profile links, not your phone number. If you do not want your phone publicly downloadable, replace that PDF with a public-facing copy before deployment.
-
-All external project and certificate links use the URLs embedded in your resume.
