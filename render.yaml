@@ -1,0 +1,6 @@
+services:
+  - type: web
+    runtime: static
+    name: satyam-kumar-portfolio
+    buildCommand: echo "Static portfolio — no build required"
+    staticPublishPath: ./public
