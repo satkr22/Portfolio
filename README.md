@@ -11,35 +11,29 @@ public/
 └── assets/
     ├── favicon.svg
     └── Satyam_Kumar_Resume.pdf
-render.yaml           # Optional Render Blueprint
+render.yaml           # Render Blueprint
 Dockerfile            # Nginx static hosting
 compose.yaml          # Docker Compose configuration for OCI
 README.md
 ```
 
-No npm dependencies, backend, database, API keys, or compilation are required.
-
 ## Run locally
-
-Extract the ZIP and open the `satyam-portfolio` folder. You can open `public/index.html` directly in your browser, or use Python's built-in development server:
 
 ```bash
 python3 -m http.server 8000 --directory public
 ```
 
-On Windows, if your executable is named `python` rather than `python3`, use:
-
 ```powershell
 python -m http.server 8000 --directory public
 ```
 
-Open http://localhost:8000. Serving over localhost also enables the browser clipboard API used by the copy-email button.
+Open http://localhost:8000.
 
 ## Deploy to Render 
 
 1. Create a GitHub repository and push the contents of this project folder.
 2. In the [Render Dashboard](https://dashboard.render.com/), choose **New → Static Site**.
-3. Connect the repository and select the correct branch (for example, `main`).
+3. Connect the repository and select the branch .
 4. Use these deployment settings:
 
 | Field | Value |
@@ -50,8 +44,6 @@ Open http://localhost:8000. Serving over localhost also enables the browser clip
 | Publish directory | `public` |
 
 5. Deploy. Render will provide the public site URL. Alternatively, the included `render.yaml` supports deployment through a Blueprint.
-
-Documentation: [Render Static Sites](https://render.com/docs/static-sites) and [first deployment](https://render.com/docs/your-first-deploy).
 
 ## Deploy to an Oracle Cloud Infrastructure (OCI) VM
 
@@ -87,7 +79,6 @@ If you already have Caddy serving another site , you can use a separate hostname
 4. Validate and reload your Caddy configuration using your installation's service management (for a standard system service, `sudo caddy validate --config /etc/caddy/Caddyfile` then `sudo systemctl reload caddy`).
 5. Ensure OCI networking rules and your VM firewall allow public HTTP (80) and HTTPS (443). The portfolio's internal port 8080 does not need to be publicly accessible.
 
-If Caddy is itself containerized, use a shared Docker network and proxy to the portfolio container's internal port 80 instead of 127.0.0.1:8080. Exact commands depend on your existing Compose/network setup.
 
 ### Option B — Serve the portfolio directly on a dedicated VM
 
@@ -108,12 +99,10 @@ git pull
 docker compose up -d --build
 ```
 
-If you selected a different port or loopback binding, repeat the same `PORTFOLIO_PORT` setting when rebuilding, or save it in a local (git-ignored) `.env` file.
-
 ## Edit the content
 
 - Edit `public/index.html` for content, project links, contact details, and SEO metadata.
 - Edit `public/styles.css` for the layout, colors, and responsive breakpoints.
 - Edit `public/script.js` for mobile navigation, scroll highlighting, and copying the email address.
-- Replace `public/assets/Satyam_Kumar_Resume.pdf` when your resume changes.
+- Replace `public/assets/Satyam_Kumar_Resume.pdf` when resume changes.
 
